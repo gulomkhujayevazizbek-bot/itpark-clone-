@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Park Uzbekistan - IT Academy & Residency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Asosiy ranglar va fontlar */
+        
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+         :root {
+            --it-green: #46b45d;
+            --it-blue: #0062ff;
+            --it-dark: #0f172a;
+            --white: #ffffff;
+            --gray: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: var(--it-dark);
+            line-height: 1.6;
+        }
+        /* Navigatsiya */
+        
+        header {
+            background: var(--white);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1240px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--it-dark);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--it-green);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--it-dark);
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--it-green);
+        }
+        
+        .btn-call {
+            background: var(--it-green);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+        /* Hero Section */
+        
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0fdf4 0%, #eef2ff 100%);
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 800;
+            max-width: 900px;
+            margin: 0 auto 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        /* Stats Grid */
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 50px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            text-align: center;
+            border-bottom: 4px solid var(--it-green);
+        }
+        
+        .stat-card h2 {
+            font-size: 36px;
+            color: var(--it-green);
+            margin-bottom: 5px;
+        }
+        /* News Section */
+        
+        .news {
+            padding: 80px 0;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            margin-bottom: 40px;
+            font-size: 28px;
+            border-left: 5px solid var(--it-green);
+            padding-left: 15px;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .news-img {
+            width: 100%;
+            height: 200px;
+            background: #ddd;
+            object-fit: cover;
+        }
+        
+        .news-body {
+            padding: 25px;
+        }
+        
+        .news-body h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .news-date {
+            font-size: 13px;
+            color: var(--gray);
+            display: block;
+            margin-bottom: 15px;
+        }
+        /* Footer */
+        
+        footer {
+            background: var(--it-dark);
+            color: white;
+            padding: 80px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-col h4 {
+            margin-bottom: 25px;
+            color: var(--it-green);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-col a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">IT <span>PARK</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#">Rezidentlar</a></li>
+                    <li><a href="#">Ta'lim</a></li>
+                    <li><a href="#">Infratuzilma</a></li>
+                    <li><a href="#">Xizmatlar</a></li>
+                </ul>
+            </nav>
+            <a href="tel:+998712091199" class="btn-call">Aloqa</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container" style="display: block;">
+            <h1>O'zbekistonni mintaqaviy <span>IT-markazga</span> aylantiramiz</h1>
+            <p>IT-tadbirkorlikni rivojlantirish va yoshlarni zamonaviy kasblarga o'rgatish uchun qulay ekotizim.</p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <a href="#" class="btn-call" style="background: var(--it-blue);">Batafsil</a>
+                <a href="#" class="btn-call" style="background: white; color: var(--it-blue); border: 1px solid var(--it-blue);">Rezident bo'lish</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card">
+                <h2>1,600+</h2>
+                <p>Rezidentlar</p>
+            </div>
+            <div class="stat-card">
+                <h2>$1B+</h2>
+                <p>Yillik Eksport</p>
+            </div>
+            <div class="stat-card">
+                <h2>205</h2>
+                <p>IT Markazlar</p>
+            </div>
+            <div class="stat-card">
+                <h2>100k+</h2>
+                <p>Ish o'rinlari</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="news">
+        <h2 class="section-title">So'nggi yangiliklar</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-img" style="background: url('https://it-park.uz/storage/images/news/1.jpg') center/cover;"></div>
+                <div class="news-body">
+                    <span class="news-date">04.03.2026</span>
+                    <h3>Digital Uzbekistan strategiyasi doirasida yangi imtiyozlar</h3>
+                    <p>Rezidentlar uchun soliq imtiyozlari muddati uzaytirildi...</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-img" style="background: url('https://it-park.uz/storage/images/news/2.jpg') center/cover;"></div>
+                <div class="news-body">
+                    <span class="news-date">02.03.2026</span>
+                    <h3>IT Academy: Frontend kurslariga qabul boshlandi</h3>
+                    <p>Professional darajadagi mentorlar bilan amaliy darslar...</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-img" style="background: url('https://it-park.uz/storage/images/news/3.jpg') center/cover;"></div>
+                <div class="news-body">
+                    <span class="news-date">28.02.2026</span>
+                    <h3>Qarshi shahrida yangi IT markaz ish boshladi</h3>
+                    <p>Qashqadaryo yoshlari uchun cheksiz imkoniyatlar ochilmoqda...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="display: block;">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="color: white; margin-bottom: 20px;">IT <span>PARK</span></div>
+                    <p style="font-size: 14px; color: #94a3b8;">Raqamli texnologiyalar vazirligi huzuridagi texnologik park.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Bog'lanish</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Toshkent sh., Mirzo Ulug'bek t.</a></li>
+                        <li><a href="tel:1199"><i class="fas fa-phone"></i> 1199</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ijtimoiy tarmoqlar</h4>
+                    <div style="display: flex; gap: 15px;">
+                        <a href="#"><i class="fab fa-telegram fa-2x"></i></a>
+                        <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #1e293b; margin: 40px 0;">
+            <p style="text-align: center; font-size: 12px; color: #64748b;">© 2026 IT Park Uzbekistan. Azimbek Gulomkhujayev tomonidan IT Park talabasi uchun tayyorlandi.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
